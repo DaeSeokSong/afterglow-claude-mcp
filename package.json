@@ -1,33 +1,65 @@
 {
-  "name": "afterglow",
-  "private": true,
-  "version": "0.1.0",
+  "name": "@daeseoksong/afterglow-mcp",
+  "version": "1.0.0",
+  "description": "Afterglow MCP server — turn departing teammates' tacit knowledge into grounded persona agents in Claude Code.",
   "type": "module",
-  "description": "Afterglow — 퇴사자 에이전트 MCP (CLI PoC, Claude Code 안에서 동작)",
+  "license": "Apache-2.0",
+  "author": "DaeSeokSong (https://github.com/DaeSeokSong)",
+  "homepage": "https://github.com/DaeSeokSong/afterglow-claude-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/DaeSeokSong/afterglow-claude-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaeSeokSong/afterglow-claude-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "anthropic",
+    "afterglow",
+    "agent",
+    "persona",
+    "rag",
+    "offboarding",
+    "handover"
+  ],
+  "bin": {
+    "afterglow-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "typecheck": "tsc -b --noEmit",
-    "preview": "vite preview"
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prebuild": "npm run clean",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:stdio": "node test/stdio.smoke.mjs",
+    "test:all": "npm run typecheck && npm run test && npm run build && npm run test:stdio",
+    "prepublishOnly": "npm run test:all"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/node": "^24.12.3",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.1",
-    "eslint": "^10.3.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
-    "globals": "^17.6.0",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.59.2",
-    "vite": "^8.0.12"
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

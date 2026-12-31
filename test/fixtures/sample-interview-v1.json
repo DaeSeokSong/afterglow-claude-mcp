@@ -1,0 +1,86 @@
+{
+  "format": "afterglow-interview",
+  "version": 1,
+  "interviewId": "001-batch-pipeline-inspection",
+  "agent": "minsu",
+  "topic": "배치→리포트 변환 및 검수 프로세스",
+  "interviewee": {
+    "name": "김민수",
+    "role": "데이터 파이프라인 검수 담당",
+    "tenure": "2022.04 – 2026.06"
+  },
+  "interviewer": "박지현",
+  "createdAt": "2026-06-10T09:00:00.000Z",
+  "exportedAt": "2026-06-10T10:15:00.000Z",
+  "answers": [
+    {
+      "id": "q01",
+      "num": "Q1",
+      "title": "ingest.py 실행 전 사전 확인 사항",
+      "body": "외부 데이터를 받았을 때 `ingest.py` 실행 전에 확인하는 체크리스트가 있나요?",
+      "context": "scripts/ingest.py",
+      "status": "answered",
+      "answer": "전날 배치 완료 메일과 폴더 날짜 접두사만 봅니다. 누락 파일이 있어도 일단 돌린 뒤 요약 로그에서 거릅니다."
+    },
+    {
+      "id": "q02",
+      "num": "Q2",
+      "title": "summary.json 이상 판단 기준",
+      "body": "`summary.json`에서 수치 이상을 어떻게 판단하시나요?",
+      "context": "scripts/validate.py",
+      "status": "answered",
+      "answer": "header/body/footer 개수가 서로 다르면 필터링될 겁니다. 보통 누락 건수가 5건 이상이면 원본을 다시 확인합니다."
+    },
+    {
+      "id": "q03",
+      "num": "Q3",
+      "title": "전체 검수 작업 순서",
+      "body": "`ingest → visualize → export` 각 단계에서 넘어가는 기준을 알려주세요.",
+      "status": "answered",
+      "answer": "ingest로 파싱한 뒤 visualize로 눈으로 정렬(bar align)과 필드 위치를 확인하고, 문제없으면 export 후 리포트 파일을 확인합니다."
+    },
+    {
+      "id": "q04",
+      "num": "Q4",
+      "title": "vis_align 정렬 이상 판단 기준",
+      "body": "`vis_align`에서 정렬이 이상하다고 판단하는 오차 기준이 있나요?",
+      "status": "answered",
+      "answer": "눈으로만 봅니다. 별도 픽셀 오차 임계치로는 검증하지 않았습니다."
+    },
+    {
+      "id": "q05",
+      "num": "Q5",
+      "title": "파트너사별 폴더 구조 특이 케이스",
+      "body": "파트너사별로 폴더 구조가 달라 생기는 특이 케이스가 있나요?",
+      "status": "answered",
+      "answer": "하위 디렉터리 깊이가 제각각이라 모든 파일을 재귀로 읽는 식으로 처리했습니다. 별도 예외 규칙은 없습니다."
+    },
+    {
+      "id": "q06",
+      "num": "Q6",
+      "title": "리포트 export 후 검증 방법",
+      "body": "`export.py` 실행 후 출력 파일이 정상인지 검증하는 방법이 있나요?",
+      "status": "answered",
+      "answer": "없습니다."
+    },
+    {
+      "id": "q07",
+      "num": "Q7",
+      "title": "과거 마이그레이션 스크립트 사용 여부",
+      "body": "`legacy_migrate.py`를 아직 쓰시나요?",
+      "status": "na",
+      "answer": "",
+      "note": "2024년 이후 미사용"
+    },
+    {
+      "id": "q08",
+      "num": "Q8",
+      "title": "보안 감사 상세 로그 위치",
+      "body": "감사 팀에서 관리하는 암호화 키 보관 위치를 알려주세요.",
+      "status": "declined",
+      "answer": "",
+      "note": "보안 담당자 문의 필요"
+    }
+  ],
+  "extraNotes": "급할 때는 항상 --raw --sample 옵션으로 원본 1건을 먼저 뽑아보세요."
+}
